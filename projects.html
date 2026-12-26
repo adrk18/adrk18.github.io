@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Projects, Anuprava Das</title><meta name="description" content="Portfolio of Anuprava Das: artificial intelligence, machine learning, deep learning and reinforcement learning. Research at IISc Bangalore, IISER Bhopal and NIT Warangal."><meta property="og:title" content="Projects, Anuprava Das"><meta property="og:description" content="Portfolio of Anuprava Das: artificial intelligence, machine learning, deep learning and reinforcement learning. Research at IISc Bangalore, IISER Bhopal and NIT Warangal."><meta name="theme-color" content="#03050f"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050816'/%3E%3Cpath d='M5 9c7 0 6 14 12 14s4-7 10-7' fill='none' stroke='%237fb2ff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='22' r='4' fill='%23ff86b0'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..700&family=Figtree:wght@400..700&display=swap"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="bar"><a href="./">Anuprava Das</a><nav class="tabs" aria-label="Main"><a href="./">Home</a><a href="research.html">Research</a><a href="projects.html" aria-current="page">Projects</a><a href="skills.html">Skills</a><a href="education.html">Education</a><a href="contact.html">Contact</a></nav></header>
+<main data-page="projects">
+<header class="top"><div class="wrap"><h1>Projects</h1><p class="lede">Deep learning first, then more of my code on <a href="https://github.com/adrk18">GitHub</a>, then the rest. Choose an area to narrow the list.</p></div></header>
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="row filters" id="filters" role="group" aria-label="Filter projects by area"><button class="btn on" type="button" data-f="all" aria-pressed="true">All</button><button class="btn" type="button" data-f="ml" aria-pressed="false">Machine learning</button><button class="btn" type="button" data-f="dl" aria-pressed="false">Deep learning</button><button class="btn" type="button" data-f="llm" aria-pressed="false">Language models</button><button class="btn" type="button" data-f="data" aria-pressed="false">Data engineering</button><button class="btn" type="button" data-f="robot" aria-pressed="false">Robotics</button></div>
+<div style="height:clamp(24px,3vw,44px)"></div>
+
+<div class="grp"><h2>Deep learning for images and video</h2>
+<div class="trio">
+<article data-area="dl"><canvas id="vit" role="img" aria-label="A picture of a cat is cut into patches, and one patch at a time looks at the others that resemble it."></canvas><h3>Vision Transformer from scratch</h3><p>I wrote a Vision Transformer in PyTorch myself: patch embeddings, positional embeddings and multi-head self-attention. It reaches 98.41% test accuracy on MNIST with about 206,000 parameters, and its attention maps show which patches it relies on.</p><ul class="tags"><li>PyTorch</li><li>OpenCV</li><li>Streamlit</li></ul><div class="row"><a class="btn" href="https://github.com/adrk18/Vision-Transformer-Model">View code</a></div></article>
+<article data-area="dl"><canvas id="gan" role="img" aria-label="An outline drawing of a handbag becomes a coloured image, which is then judged patch by patch."></canvas><h3>Sketch-to-Image GAN</h3><p>Turns an edge sketch into a 256×256 image, following pix2pix. A U-Net generator draws and a PatchGAN discriminator judges each patch. I built in three losses to compare, FID and SSIM scoring, and a Gradio demo.</p><ul class="tags"><li>PyTorch</li><li>OpenCV</li><li>Gradio</li></ul></article>
+<article data-area="dl"><canvas id="vid" role="img" aria-label="Video frames of a running figure become features, which an LSTM reads in order to name the activity."></canvas><h3>Video Classification with Transfer Learning</h3><p>Recognises human actions in video, built for the UCF101 dataset. OpenCV pulls out 16 frames, a pretrained EfficientNet turns each one into features, and an LSTM reads them in order to capture the motion.</p><ul class="tags"><li>TensorFlow</li><li>EfficientNet</li><li>LSTM</li><li>Gradio</li></ul><div class="row"><a class="btn" href="https://github.com/adrk18/video-classification-using-transfer-learning_ADRK">View code</a></div></article>
+</div><p class="note">The animations show how each model works.</p></div>
+
+<div class="grp"><h2 class="sub">More on GitHub</h2>
+<article class="proj split" data-area="ml dl"><div class="txt"><h2>Viralize</h2>
+<p>Give it a video idea and it returns a trend score out of 100. YouTube only reveals today’s view count, so I took snapshots of trending charts across 20 regions and measured how fast each video was growing.</p>
+<dl class="facts"><div><dd>73,958</dd><dt>labelled observations</dt></div><div><dd>21,727</dd><dt>videos</dt></div><div><dd>0.838</dd><dt>ROC-AUC</dt></div></dl>
+<ul class="tags"><li>LightGBM</li><li>Multilingual MiniLM</li><li>UMAP</li><li>HDBSCAN</li><li>Streamlit</li></ul>
+<div class="row"><a class="btn on" href="https://viralize-yt-trend.streamlit.app/">Open the live demo</a><a class="btn" href="https://github.com/adrk18/viralize">View code</a></div></div>
+<div><h3 style="margin-bottom:20px">Ranking quality on unseen snapshots (Spearman)</h3><div class="bars"><div class="best"><span>Gradient boosting <b>0.551</b></span><i style="--w:100%"></i></div><div><span>Ridge regression <b>0.455</b></span><i style="--w:82.6%"></i></div><div><span>Category average <b>0.018</b></span><i style="--w:3.3%"></i></div></div><p class="note" style="margin-top:18px">Walk-forward backtest over 6 folds. The history covers two days, so it can’t capture weekly patterns.</p></div></article>
+
+<article class="proj split flip" data-area="ml dl"><div class="txt"><h2>NestPack</h2>
+<p>An autonomous packing pipeline for garment markers. It diagnoses the shapes, routes them to the right method, and searches over the order in which pieces are placed. A learned set-attention scorer can plug into the search.</p>
+<dl class="facts"><div><dd>86.06%</dd><dt>of the sheet used on bin73</dt></div><div><dd>10</dd><dt>extra pieces from beam search on ironman</dt></div></dl>
+<ul class="tags"><li>PyTorch</li><li>Set attention</li><li>Beam search</li><li>No-fit polygons</li><li>Blossom matching</li></ul>
+<div class="row"><a class="btn on" href="research.html">Watch a run</a><a class="btn" href="https://github.com/adrk18/NestPack">View code</a></div></div>
+<canvas id="beam" role="img" aria-label="Beam search: many placement orders branch out and only the best are kept at each step."></canvas></article>
+
+<article class="proj split" data-area="ml llm"><div class="txt"><h2>IT Ticket Intelligence</h2>
+<p>Built for the HCLTech Future Ready Data Science Hackathon. It reads a support ticket, predicts its category, and sends uncertain ones to a person. Moving from word counts to sentence embeddings cut that manual pile sharply.</p>
+<dl class="facts"><div><dd>0.59 to 0.82</dd><dt>macro F1 with BGE embeddings</dt></div><div><dd>20,000</dd><dt>tickets, 8 categories</dt></div></dl>
+<ul class="tags"><li>BGE embeddings</li><li>SHAP</li><li>K-Means</li><li>Isolation Forest</li><li>RAG assistant</li></ul>
+<div class="row"><a class="btn" href="https://github.com/adrk18/it-ticket-intelligence">View code</a></div></div>
+<div><canvas id="tick" role="img" aria-label="Tickets flowing to automatic routing or to manual review. Manual review falls from 46 percent to 17 percent with embeddings."></canvas><div class="row" id="tickMode"><button class="btn" type="button" aria-pressed="false">Word counts</button><button class="btn on" type="button" aria-pressed="true">Sentence embeddings</button></div></div></article>
+
+<article class="proj split flip" data-area="data llm"><div class="txt"><h2>Flowlytics AI</h2>
+<p>A food delivery analytics platform from raw data to answers. It generates its own marketplace data, cleans it through bronze, silver and gold layers, and lets you ask questions in English. A read-only guard checks the SQL before it runs.</p>
+<dl class="facts"><div><dd>200K</dd><dt>orders</dt></div><div><dd>18</dd><dt>dbt models</dt></div><div><dd>60</dd><dt>data tests</dt></div></dl>
+<ul class="tags"><li>Snowflake</li><li>dbt</li><li>Airflow</li><li>DuckDB</li><li>Streamlit</li><li>Mistral API</li></ul>
+<div class="row"><a class="btn" href="https://github.com/adrk18/flowlytics-ai">View code</a></div></div>
+<canvas id="flow" role="img" aria-label="Data flowing from raw files through bronze, silver and gold layers to a dashboard."></canvas></article>
+
+
+<article class="proj split" data-area="llm"><div class="txt"><h2>Agentic Research Studio</h2>
+<p>A team of AI agents that researches a topic on the live web and writes a cited report. A supervisor decides each next step, while a critic and a separate fact-checking model review every draft until it is good enough to publish.</p>
+<dl class="facts"><div><dd>7</dd><dt>agent roles</dt></div><div><dd>2</dd><dt>independent reviewers per draft</dt></div></dl>
+<ul class="tags"><li>LangGraph</li><li>LangChain</li><li>DeBERTa-v3</li><li>FastAPI</li><li>Mistral API</li><li>Docker</li></ul>
+<div class="row"><a class="btn" href="https://github.com/adrk18/agentic-research-studio">View code</a></div></div>
+<canvas id="agents" role="img" aria-label="A graph of agents. The planner briefs three researchers, the supervisor sends the work to the writer, a critic and a fact-checker review it, and it returns to the supervisor until it is published."></canvas></article>
+</div>
+
+<div class="grp"><h2 class="sub">More projects</h2>
+<div class="more">
+<article data-area="ml"><h3>Credit Risk ML System</h3><p>Predicts loan default on about 32,000 applications and explains each decision with SHAP. XGBoost reached 0.94 ROC-AUC against 0.87 for logistic regression. Deployed as a FastAPI service with a web interface.</p><ul class="tags"><li>XGBoost</li><li>SHAP</li><li>FastAPI</li><li>Render</li></ul></article>
+<article data-area="llm"><h3>VeriCast</h3><p>A nine-agent system that researches a topic, checks the facts, and writes cited reports and presentations using retrieval over a FAISS index.</p><ul class="tags"><li>LangGraph</li><li>LangChain</li><li>FAISS</li><li>FastAPI</li></ul></article>
+<article data-area="llm"><h3>Meeting Intelligence</h3><p>Transcribes English, Hindi and Hinglish from YouTube links or files, then pulls out summaries, decisions, action items and open questions. You can chat with the transcript.</p><ul class="tags"><li>Whisper</li><li>Sarvam AI</li><li>LangChain</li><li>ChromaDB</li></ul></article>
+<article data-area="data ml llm"><h3>AI Business BI Platform</h3><p>Breaks a change in a business metric into its root causes, answers questions through validated SQL, and forecasts with Holt–Winters.</p><ul class="tags"><li>FastAPI</li><li>Streamlit</li><li>NL-to-SQL</li></ul></article>
+<article data-area="llm"><h3>AI Debate Studio</h3><p>Two language models from different providers debate each other.</p><ul class="tags"><li>Flask</li><li>Anthropic API</li><li>OpenAI API</li></ul></article>
+<article data-area="llm"><h3>MOODLINE</h3><p>A mood-based chatbot built on the Mistral API.</p><ul class="tags"><li>Mistral API</li></ul></article>
+<article data-area="robot"><h3>Gesture-Controlled Quadcopter</h3><p>A motion sensor on the hand turns tilts into flight commands. Built from January to March 2026 with Prof. Sringalakshmi Nammi at NIT Warangal. <a href="https://drive.google.com/file/d/1jNoV3g-d6Hy-BaFOrA1o521c4xts5Jjl/view">Watch the video</a></p><ul class="tags"><li>Arduino</li><li>MPU6050</li><li>Embedded C</li></ul></article>
+</div></div></div></section>
+</main>
+<a class="next" href="skills.html"><div class="wrap"><b>Skills</b><span>See which project used what</span></div></a>
+<footer><span>Anuprava Das, NIT Warangal</span><a href="mailto:adnitw27@gmail.com">adnitw27@gmail.com</a><a href="https://github.com/adrk18">GitHub</a><a href="https://www.linkedin.com/in/anuprava-das-3307b428b">LinkedIn</a><button type="button" id="motion">Pause motion</button></footer>
+<script src="site.js"></script>
+</body></html>

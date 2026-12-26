@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Research, Anuprava Das</title><meta name="description" content="Portfolio of Anuprava Das: artificial intelligence, machine learning, deep learning and reinforcement learning. Research at IISc Bangalore, IISER Bhopal and NIT Warangal."><meta property="og:title" content="Research, Anuprava Das"><meta property="og:description" content="Portfolio of Anuprava Das: artificial intelligence, machine learning, deep learning and reinforcement learning. Research at IISc Bangalore, IISER Bhopal and NIT Warangal."><meta name="theme-color" content="#03050f"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050816'/%3E%3Cpath d='M5 9c7 0 6 14 12 14s4-7 10-7' fill='none' stroke='%237fb2ff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='22' r='4' fill='%23ff86b0'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..700&family=Figtree:wght@400..700&display=swap"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="bar"><a href="./">Anuprava Das</a><nav class="tabs" aria-label="Main"><a href="./">Home</a><a href="research.html" aria-current="page">Research</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="education.html">Education</a><a href="contact.html">Contact</a></nav></header>
+<main data-page="research">
+<header class="top"><div class="wrap"><h1>Research</h1><p class="lede">Optimisation and reinforcement learning. Each figure below is computed in your browser, or replays a real run.</p></div></header>
+
+<section class="band"><div class="wrap split"><div class="txt">
+<h2>Packing irregular shapes with search and attention</h2>
+<p class="who">Indian Institute of Science, Bangalore<span>With Prof. Ramsharan Rangarajan, May to June 2026</span></p>
+<p>Cloth is cut from a layout called a marker, and every gap is waste. NestPack measures the shapes, chooses a strategy, then uses beam search to decide which piece goes next. Exact no-fit-polygon geometry makes sure nothing ever overlaps.</p>
+<p>I was among the top 3 undergraduate interns selected for the project. I also delivered a telemetry web app, technical reports and a presentation for a non-specialist audience.</p>
+<ul class="stages" id="stages"><li><button type="button"><span>Repetition lattice: tile the shapes that repeat</span><b>93 pieces</b></button></li><li><button type="button"><span>Pairing and skyline: match leftovers into rectangles</span><b>24 pieces</b></button></li><li><button type="button"><span>Beam search: find the best order for the hard ones</span><b>10 pieces</b></button></li></ul>
+<p class="note">The commercial reference for this marker reaches 90.1%. On the harder 540-piece marker, NestPack placed 476 pieces at 81.96%. <a href="https://github.com/adrk18/NestPack">Code on GitHub</a></p>
+</div><div><canvas id="pack" role="img" aria-label="Replay of a real NestPack run: 127 of 129 fabric pieces fill 86.06 percent of the sheet."></canvas>
+<div class="play"><button class="btn" type="button" id="packPlay">Pause</button><input type="range" id="packAt" min="0" max="127" value="0" aria-label="Pieces placed"></div>
+<p class="read"><span><b id="packU">0.0%</b> covered</span><span><b id="packN">0</b> of 129 placed</span></p></div></div></section>
+
+<section class="band"><div class="wrap split flip"><div class="txt">
+<h2>How fast does <span class="nb">Q-learning</span> settle down?</h2>
+<p class="who">NIT Warangal, in progress<span>With Prof. Kalyan Barman</span></p>
+<p>We are writing a paper on improving the convergence rate of Q-learning with a martingale central limit theorem, including removing a logarithmic factor from the rate.</p>
+<p>The figure shows the basic effect. Each path adds up steps whose size depends on the previous step, so they are not independent. Even so, the total approaches the normal curve as the path gets longer. Move the slider to see how quickly.</p>
+</div><div><canvas id="clt" role="img" aria-label="Histogram of simulated martingale sums approaching the normal curve as the number of steps grows."></canvas>
+<label for="cltN">Steps in each path: <b id="cltNv">1</b></label><input type="range" id="cltN" min="0" max="8" value="0">
+<p class="read"><span><b id="cltD">0.000</b> largest gap from the normal curve</span><span><b id="cltC">0</b> paths</span></p></div></div></section>
+
+<section class="band"><div class="wrap split"><div class="txt">
+<h2>Proving that finite-horizon <span class="nb">Q-learning</span> converges</h2>
+<p class="who">IISER Bhopal<span>With Prof. Somnath Pradhan, May to July 2025</span></p>
+<p>I optimised finite- and infinite-horizon decision problems as Markov decision processes, and proved that Q-learning converges in the finite-horizon case using Robbins–Monro stochastic approximation.</p>
+<p>Here an agent learns a small grid from scratch. It starts knowing nothing, and its largest error against the exact answer falls towards zero as it plays. The step sizes follow the Robbins–Monro conditions.</p>
+<div class="row"><button class="btn" type="button" id="qlRun">Learn again</button></div>
+</div><canvas id="ql" role="img" aria-label="Left, a five by five grid with learned values and best moves. Right, the largest error against the exact solution falling as episodes increase."></canvas></div></section>
+</main>
+<a class="next" href="projects.html"><div class="wrap"><b>Projects</b><span>Deep learning, language models and data</span></div></a>
+<footer><span>Anuprava Das, NIT Warangal</span><a href="mailto:adnitw27@gmail.com">adnitw27@gmail.com</a><a href="https://github.com/adrk18">GitHub</a><a href="https://www.linkedin.com/in/anuprava-das-3307b428b">LinkedIn</a><button type="button" id="motion">Pause motion</button></footer>
+<script src="pack.js"></script><script src="site.js"></script>
+</body></html>
