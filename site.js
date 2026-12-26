@@ -29,10 +29,11 @@ const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
 
 /* ---------- The sky: a slow spiral galaxy of gas and dust behind every page, with no stars ---------- */
 const glsl=(gl,v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.linkProgram(p);return p};
+const has3d=!!document.createElement('canvas').getContext('webgl2');
 let skyDraw=()=>{};
 {
   const cv=document.createElement('canvas');cv.id='sky';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
-  const gl=cv.getContext('webgl2',{alpha:false,antialias:false});
+  const gl=has3d&&cv.getContext('webgl2',{alpha:false,antialias:false});if(!gl)cv.className='flat';
   if(gl){
     const p=glsl(gl,`in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`,`uniform vec2 R;uniform vec3 G;uniform float T;out vec4 o;
       float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
@@ -57,34 +58,34 @@ let skyDraw=()=>{};
 
 /* ---------- Home: a real network reading handwritten digits (WebGL2) ---------- */
 function hero(api){
-  const D=window.NET,gl=D&&api.cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl)return;
+  const D=window.NET;if(!D)return;const gl=has3d&&api.cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true});
   const size=[64,40,20,10],X=[-3.15,-.7,1.15,2.75],pos=size.map((n,l)=>Array.from({length:n},(_,i)=>{
     if(l===0)return[X[0]+(i%8-3.5)*.2,(3.5-(i>>3))*.29,-(i%8-3.5)*.19];if(l===3)return[X[3],(4.5-i)*.31,0];
     const r=(l===1?.225:.255)*Math.sqrt(i+.6),a=i*2.39996;return[X[l]+Math.cos(r*1.4)*.12,r*Math.sin(a),r*Math.cos(a)]}));
-  const edge=glsl(gl,`in vec2 g;in vec3 A;in vec3 B;in vec2 k;uniform mat4 M;uniform vec2 R;out vec4 v;
+  const edge=gl&&glsl(gl,`in vec2 g;in vec3 A;in vec3 B;in vec2 k;uniform mat4 M;uniform vec2 R;out vec4 v;
       vec3 bz(float t){float d=(B.x-A.x)*.55;vec3 c=A+vec3(d,0,0),e=B-vec3(d,0,0);float s=1.-t;return s*s*s*A+3.*s*s*t*c+3.*s*t*t*e+t*t*t*B;}
       void main(){vec4 p=M*vec4(bz(g.x),1.),q=M*vec4(bz(g.x+.012),1.);vec2 d=normalize((q.xy/q.w-p.xy/p.w)*R+1e-6);float w=(1.2+2.3*abs(k.x))*(7.5/p.w);
         p.xy+=vec2(-d.y,d.x)*g.y*w/R*2.*p.w;v=vec4(k.y+g.x,k.x,g.y,fract(sin(dot(A.yz+B.zy,vec2(12.9,78.2)))*43758.5));gl_Position=p;}`,
     `in vec4 v;uniform float P;uniform float T;uniform float F;uniform float S;out vec4 o;void main(){float k=abs(v.y),h=exp(-pow((v.x-P)*3.4,2.)),l=smoothstep(v.x-.02,v.x+.35,P);
         float f=pow(.5+.5*sin(v.x*5.-T*2.1+v.w*6.28),10.);float a=(.03+k*(.08+.26*l+.42*l*f)+h*(.16+.8*k))*F*S*smoothstep(1.,.15,abs(v.z));
         vec3 c=mix(vec3(.36,.60,1.),vec3(1.,.42,.66),smoothstep(-.05,.05,-v.y));c=mix(c,vec3(1.),h*.45);o=vec4(c*a,0.);}`);
-  const node=glsl(gl,`in vec4 p;in vec4 c;uniform mat4 M;uniform float D;out vec4 v;void main(){v=c;gl_Position=M*vec4(p.xyz,1.);gl_PointSize=p.w*D*7.5/gl_Position.w;}`,
+  const node=gl&&glsl(gl,`in vec4 p;in vec4 c;uniform mat4 M;uniform float D;out vec4 v;void main(){v=c;gl_Position=M*vec4(p.xyz,1.);gl_PointSize=p.w*D*7.5/gl_Position.w;}`,
     `in vec4 v;uniform float P;uniform float F;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float on=v.x*smoothstep(v.y-.1,v.y+.25,P)*F,hit=exp(-pow((v.y-P)*4.,2.))*v.x*F;
         if(v.z>.5){float d=max(abs(q.x),abs(q.y))*1.9,s=1.-smoothstep(.78,.92,d);float r=smoothstep(.62,.74,d)*s;vec3 c=vec3(.10,.16,.36)*s*.5+vec3(.20,.31,.66)*r*.55+vec3(.74,.85,1.)*s*v.x*F*.95;o=vec4(c,s*.55);return;}
         float d=length(q),core=1.-smoothstep(.30,.36,d),halo=pow(max(0.,1.-d),2.6);vec3 hue=mix(vec3(.46,.68,1.),vec3(1.,.45,.68),v.w);
         vec3 c=hue*core*(.26+on*.95)+vec3(1.)*core*(on*.42+hit*.5)+hue*halo*(on*.75+hit*.8);o=vec4(c,core*.85);}`);
   const N=28,strip=new Float32Array((N+1)*4);for(let i=0;i<=N;i++)strip.set([i/N,-1,i/N,1],i*4);
   const attr=(p,n,s,st,of,div)=>{const a=gl.getAttribLocation(p,n);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,s,gl.FLOAT,false,st,of);if(div)gl.vertexAttribDivisor(a,1)};
-  const va=gl.createVertexArray();gl.bindVertexArray(va);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,strip,gl.STATIC_DRAW);attr(edge,'g',2,8,0);const eb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,eb);attr(edge,'A',3,32,0,1);attr(edge,'B',3,32,12,1);attr(edge,'k',2,32,24,1);
-  const vb=gl.createVertexArray();gl.bindVertexArray(vb);const nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nb);attr(node,'p',4,32,0);attr(node,'c',4,32,16);
+  let va,eb,vb,nb,E,Q;if(gl){va=gl.createVertexArray();gl.bindVertexArray(va);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,strip,gl.STATIC_DRAW);attr(edge,'g',2,8,0);eb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,eb);attr(edge,'A',3,32,0,1);attr(edge,'B',3,32,12,1);attr(edge,'k',2,32,24,1);
+    vb=gl.createVertexArray();gl.bindVertexArray(vb);nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nb);attr(node,'p',4,32,0);attr(node,'c',4,32,16);}
   const uni=(p,o)=>{for(const n in o){const l=gl.getUniformLocation(p,n),v=o[n];v.length===16?gl.uniformMatrix4fv(l,false,v):v.length===2?gl.uniform2f(l,...v):gl.uniform1f(l,v)}};
   let ne=0,nn=0,won=0,sure=0,si=0;
   /* the forward pass, exactly as trained: ReLU, ReLU, softmax */
   const load=()=>{const a=[D.S[si].map(v=>v/16)];D.W.forEach((W,l)=>{const y=D.B[l].slice();a[l].forEach((x,i)=>{if(x)W[i].forEach((w,j)=>y[j]+=x*w)});if(l<2)a.push(y.map(v=>Math.max(0,v)));else{const m=Math.max(...y),e=y.map(v=>Math.exp(v-m)),s=e.reduce((p,q)=>p+q);a.push(e.map(v=>v/s))}});
-    won=a[3].indexOf(Math.max(...a[3]));sure=a[3][won];const E=[],Q=[],keep=[130,95,50];
+    won=a[3].indexOf(Math.max(...a[3]));sure=a[3][won];E=[];Q=[];const keep=[130,95,50];
     D.W.forEach((W,l)=>{const c=[];W.forEach((r,i)=>r.forEach((w,j)=>{const v=a[l][i]*w;if(v&&(l===2||a[l+1][j]>0))c.push([Math.abs(v),v,i,j])}));c.sort((p,q)=>q[0]-p[0]);const m=c.length?c[0][0]:1;c.slice(0,keep[l]).forEach(([,v,i,j])=>E.push(...pos[l][i],...pos[l+1][j],v/m,l))});
     pos.forEach((L,l)=>{const m=Math.max(...a[l])||1;L.forEach((q,i)=>Q.push(...q,l===0?25:l===3?(i===won?44:26):27,a[l][i]/m,l,l===0?1:0,l===3&&i===won?1:0))});
-    gl.bindBuffer(gl.ARRAY_BUFFER,eb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(E),gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(Q),gl.DYNAMIC_DRAW);ne=E.length/8;nn=Q.length/8;told=false};
+    if(gl){gl.bindBuffer(gl.ARRAY_BUFFER,eb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(E),gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(Q),gl.DYNAMIC_DRAW);}ne=E.length/8;nn=Q.length/8;told=false};
   const outs=$('#outs'),say=$('#netSay');outs.innerHTML=size.slice(3).map(()=>Array.from({length:10},(_,i)=>`<span>${i}</span>`).join('')).join('');const lab=[...outs.children];
   let told=false,age=0,P=-.4,F=still?1:0,leave=false,yaw=.62,pit=.16,ty=.62,tp=.16;const M=new Float32Array(16);load();
   const next=()=>{leave=true;if(still){si=(si+1)%D.S.length;load();leave=false;api.redraw()}};$('#netNext').onclick=next;
@@ -92,16 +93,22 @@ function hero(api){
   function cam(t){const w=api.W/api.H,wide=api.W>980,y=yaw+Math.sin(t*.23)*.09,e=pit+Math.sin(t*.31)*.03,ce=Math.cos(e),se=Math.sin(e),ca=Math.cos(y),sa=Math.sin(y),d=9,f=wide?Math.min(2.6,1.5*w):Math.min(3.3,2.5*w),
     r=[ca,0,-sa],u=[-sa*se,ce,-ca*se],b=[sa*ce,se,ca*ce],n=.1,Z=40,sx=wide?.44:.02,sy=0,A=f/w,z0=(Z+n)/(n-Z),z1=2*Z*n/(n-Z);
     for(let i=0;i<3;i++){M[i*4]=A*r[i]-sx*b[i];M[i*4+1]=f*u[i]-sy*b[i];M[i*4+2]=z0*b[i];M[i*4+3]=-b[i]}M[12]=sx*d;M[13]=sy*d;M[14]=-z0*d+z1;M[15]=d}
+  /* the same network drawn flat, for computers where 3D graphics are switched off */
+  function flat(){const g=api.g,pj=(x,y,z)=>{const w=M[3]*x+M[7]*y+M[11]*z+M[15];return[((M[0]*x+M[4]*y+M[8]*z+M[12])/w+1)/2*api.W,(1-(M[1]*x+M[5]*y+M[9]*z+M[13])/w)/2*api.H]},s=Math.min(1,api.W/760);
+    g.lineCap='round';g.globalCompositeOperation='lighter';for(let i=0;i<E.length;i+=8){const k=Math.abs(E[i+6]),l=E[i+7],d=(E[i+3]-E[i])*.55,a=pj(E[i],E[i+1],E[i+2]),b=pj(E[i]+d,E[i+1],E[i+2]),c=pj(E[i+3]-d,E[i+4],E[i+5]),e=pj(E[i+3],E[i+4],E[i+5]),u=P-l,on=clamp(u*1.5),c0=E[i+6]>0?'#5c99ff':'#ff6ba8';
+      g.globalAlpha=clamp((.07+k*(.16+.5*on))*F);g.strokeStyle=c0;g.lineWidth=(.8+1.9*k)*s;g.beginPath();g.moveTo(...a);g.bezierCurveTo(...b,...c,...e);g.stroke();
+      if(u>0&&u<1&&!still){const v=1-u,q=n=>v*v*v*a[n]+3*v*v*u*b[n]+3*v*u*u*c[n]+u*u*u*e[n];g.globalAlpha=(.35+.65*k)*F;dot(g,q(0),q(1),(1.2+1.8*k)*s,'#fff')}}
+    g.globalCompositeOperation='source-over';for(let i=0;i<Q.length;i+=8){const[x,y]=pj(Q[i],Q[i+1],Q[i+2]),v=Q[i+4]*clamp((P-Q[i+5]+.1)*3)*F,z=s*4.6;g.globalAlpha=1;if(Q[i+6]){g.fillStyle='#0f1a3d';g.fillRect(x-z,y-z,z*2,z*2);g.globalAlpha=v;g.fillStyle='#dce8ff';g.fillRect(x-z,y-z,z*2,z*2)}else{const w=Q[i+7];dot(g,x,y,z*.95,'#26376f');g.globalAlpha=v;if(w){g.globalAlpha=v*.3;dot(g,x,y,z*2.6,C.coral);g.globalAlpha=v}dot(g,x,y,z*(w?1.7:.95),w?'#ffd9e7':'#cfe0ff')}}g.globalAlpha=1}
   return(t,dt)=>{
     if(dt){yaw=mix(yaw,ty,.045);pit=mix(pit,tp,.045);if(leave){F-=dt*2.4;if(F<=0){F=0;leave=false;si=(si+1)%D.S.length;load();age=0;P=-.4}}else{F=Math.min(1,F+dt*1.7);age+=dt;P=-.4+4.1*(1-(1-clamp((age-.35)/2.7))**1.7);if(age>7.4)leave=true}}else if(still){P=4;F=1}
-    cam(still?0:t);const cv=api.cv;gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);
+    cam(still?0:t);if(!gl)flat();else{const cv=api.cv;gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(edge);uni(edge,{M,R:[cv.width/(cv.width/api.W),cv.height/(cv.width/api.W)],P,T:t,F,S:clamp(api.W/900,.5,1)});gl.bindVertexArray(va);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,(N+1)*2,ne);
-    gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(node);uni(node,{M,D:cv.width/api.W*Math.min(1,api.H/620)*(api.W>980?1:.86),P,F});gl.bindVertexArray(vb);gl.drawArrays(gl.POINTS,0,nn);
+    gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(node);uni(node,{M,D:cv.width/api.W*Math.min(1,api.H/620)*(api.W>980?1:.86),P,F});gl.bindVertexArray(vb);gl.drawArrays(gl.POINTS,0,nn);}
     pos[3].forEach(([x,y,z],i)=>{const w=M[3]*x+M[7]*y+M[11]*z+M[15],sx=((M[0]*x+M[4]*y+M[8]*z+M[12])/w+1)/2*api.W,sy=(1-(M[1]*x+M[5]*y+M[9]*z+M[13])/w)/2*api.H,on=i===won&&P>3.1&&!leave;lab[i].style.transform=`translate(${sx+(api.W>980?20:13)}px,${sy-7.5}px)`+(on?' scale(1.55)':'');lab[i].classList.toggle('won',on)});
     if(P>3.1&&!told){told=true;say.textContent=`A working network: it reads this digit as ${won}, ${(sure*100).toFixed(1)}% sure.`}
   };
 }
-hero.gl=true;scene('hero',hero);
+hero.gl=has3d;scene('hero',hero);
 
 /* ---------- Home: four small pictures ---------- */
 const glyphs={

@@ -15,6 +15,7 @@ canvas{display:block;width:100%;touch-action:pan-y}
 .wrap{max-width:1240px;margin-inline:auto}
 .band{padding:clamp(32px,4.4vw,64px) var(--gut)}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;view-transition-name:sky}
+#sky.flat{background:radial-gradient(38% 34% at 74% 42%,#1c2f86b0,transparent 72%),radial-gradient(60% 46% at 88% 74%,#22307acc,transparent 70%),radial-gradient(46% 60% at 34% 4%,#2b1c5cb0,transparent 72%),var(--bg)}
 .soft{color:var(--soft)}.lede{font-size:clamp(18px,1.7vw,22px);line-height:1.5;color:var(--soft)}
 h1{animation:widen 1.1s cubic-bezier(.16,1,.3,1) both}@keyframes widen{from{font-stretch:62%;opacity:0}}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--aqua);border-radius:999px;background:none;color:var(--ink);font:600 16px var(--text);text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
